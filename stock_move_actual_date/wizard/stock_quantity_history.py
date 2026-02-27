@@ -14,7 +14,7 @@ class StockQuantityHistory(models.TransientModel):
         )
         action["domain"] = [
             ("actual_date", "<=", self.inventory_datetime),
-            ("product_id.is_storable", "=", True),
+            ("product_id.detailed_type", "=", "product"),
         ]
         action["display_name"] = format_datetime(self.env, self.inventory_datetime)
         return action
